@@ -107,4 +107,6 @@
 
 ### Changed
 
+- Codex 接替 Grok 承担主要开发执行，ChatGPT 辅助规划与审查，Owner 负责批准和验收。工程规范 V0.3 补充了 Owner 的 Homebrew + uv 管理方式、项目解释器隔离及只读环境核验要求，经 Owner 批准并合并到 `main` 后生效。[Issue #60](https://github.com/Phantomechoes/PostgradTeacherPlatform/issues/60)
+
 - 精细化根目录 `AGENTS.md` 操作规则（[Issue #3](https://github.com/Phantomechoes/PostgradTeacherPlatform/issues/3)）：Context Loading Order、冲突优先级、Tool / Skill Routing、Mandatory Stop Conditions。不改冻结工程规范，不改 Research Blocked 状态。

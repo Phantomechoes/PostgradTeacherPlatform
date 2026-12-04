@@ -1,8 +1,8 @@
 # 如何参与本项目
 
-本文说明人和开发 Agent 应如何向本仓库贡献改动。  
-完整工程规范：[`docs/product/开发前工程规范_V0.2.md`](./docs/product/开发前工程规范_V0.2.md)。
-给 Agent 的短规范：[`AGENTS.md`](./AGENTS.md)。
+Codex 负责主要开发执行。ChatGPT 辅助产品规划、技术方案审查、Checkpoint Review 和 PR Review。Owner 作最终产品决策，批准开发、负责验收并决定是否批准合并。
+
+完整工程规范见 [V0.3](./docs/product/开发前工程规范_V0.3.md)，经 Owner 批准并合并到 `main` 后生效。Codex 的仓库操作规范见 [`AGENTS.md`](./AGENTS.md)。
 调研尚未确认的事项：[`docs/product/DECISIONS_PENDING.md`](./docs/product/DECISIONS_PENDING.md)。
 
 当前 Sprint 与当前任务以 [`PROJECT_STATUS.md`](./PROJECT_STATUS.md) 和 GitHub Issue 为准。不要把某个 Issue 写进本文件。
@@ -17,15 +17,18 @@
 6. 调研尚未确认的业务规则不得写死。
 7. 不要把 `.env`、密码、Token、真实数据库口令或未授权敏感资料提交进仓库。
 
+按工程规范 §6.3，普通任务默认拆成 2～5 个检查点。Codex 在每个检查点停止、汇报并等待 Owner 明确批准继续。只有 Owner 针对具体 Issue 单独明确授权一次性完成，才可在该 Issue 已批准范围内连续执行。此授权不包含自行合并 PR、扩大范围或启动下一 Sprint。
+
 ## 开始一个任务前
 
-先做只读检查，不要改文件：
+Codex 先读根 `AGENTS.md`、适用的目录规则和 `PROJECT_STATUS.md`，再核对 Git、当前 Issue 及相关文档。Git 检查包括：
 
 ```text
 git status
 git branch --show-current
 git log -5 --oneline
 git remote -v
+git fetch
 ```
 
 确认：
@@ -99,7 +102,7 @@ ci: ...
 - 改写历史
 - 删除未知分支
 - 覆盖他人工作
-- 由开发 Agent 自行合并 Pull Request
+- 由 Codex 自行合并 Pull Request
 
 ## Pull Request
 
@@ -125,14 +128,14 @@ ci: ...
 
 - 文本文件使用 UTF-8；换行与缩进以 [`.editorconfig`](./.editorconfig) 为准。
 - 本地密钥只放在 `.env`，仓库只提交 `.env.example`。真实数据库口令不得进入 Git / Issue / PR。
-- 后端使用 uv 管理的 Python 3.12；不要使用 Anaconda 或系统 Python 作为本项目解释器。
+- uv 管理 Python 3.12，并按 `backend/uv.lock` 管理后端依赖。VS Code 选择本项目独立的 `backend/.venv` 解释器，不使用系统 Python、Anaconda 或其他科研项目的虚拟环境。
 - 管理后台使用 Node.js 24 + Corepack 管理的 pnpm 12.4；不要用 `npm install -g pnpm`。
 - FastAPI / SQLAlchemy / Alembic 使用应用角色 `postgrad_teacher_platform_app`，不要使用 `postgres` 超级用户作为日常 `DATABASE_URL`。
 - 核心流程优先：`git`、`uv`、`pnpm`、`alembic`、`pytest`、`ruff`。不要把平台专用绝对路径或平台专用 shell 写成唯一实现。
 
 ### macOS
 
-- Homebrew 可作为安装方式，不是项目业务依赖。
+- Owner 的 macOS 开发机使用 Homebrew 安装 Git、GitHub CLI、PostgreSQL 18、Node.js 24 和 uv，并用 Homebrew 管理本机 PostgreSQL 服务。其他开发者可选用满足版本约束的安装方式。项目运行不要求 Homebrew。
 - zsh 可作为 shell，不是核心要求。
 - 不要把 `/Users/<username>/` 或 `/opt/homebrew` 写进仓库文档当强制路径。
 
@@ -146,7 +149,7 @@ ci: ...
 
 当前任务范围以 [`PROJECT_STATUS.md`](./PROJECT_STATUS.md) 和对应 GitHub Issue 为准。未经批准不要开始下一 Sprint 或扩大 Issue。
 
-Sprint 0、Sprint 1、Sprint 2 已完成。现有业务功能开发暂停。项目处于调研准备阶段：调研提纲正在校准，正式调研结论尚未形成。下一业务 Sprint 未获批准，必须依据调研结果，并经过 Planning 与 Owner 批准后才能启动。
+Sprint 0、Sprint 1、Sprint 2 已完成。现有业务功能开发暂停。项目处于调研准备阶段：调研提纲正在校准，正式调研结论尚未形成。下一业务 Sprint 未获批准，必须依据调研结果，通过 Planning 审查并取得 Owner 明确批准后才能启动。
 
 默认不要开始：
 

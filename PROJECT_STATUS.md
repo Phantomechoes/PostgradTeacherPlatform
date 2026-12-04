@@ -1,12 +1,18 @@
 # 项目状态
 
-最后更新：2026-10-12
-当前版本：V0.1 Foundation（未发布业务版本）；工程规范当前为 V0.2
+最后更新：2026-12-04
+产品版本：V0.1 Foundation（未发布业务版本）
+工程规范：[V0.3](./docs/product/开发前工程规范_V0.3.md) 经 Owner 批准并合并到 `main` 后生效，此前适用 [V0.2](./docs/product/开发前工程规范_V0.2.md)。
 当前阶段：调研准备（Sprint 0–2 已 Done；现有业务功能开发暂停）
 当前主要开发机：macOS Apple Silicon
 已验证本地环境：macOS 原生、Windows 原生
 CI：Linux / GitHub Actions
 GitHub：<https://github.com/Phantomechoes/PostgradTeacherPlatform>
+
+## 工程治理
+
+- Codex 接任主要开发执行。V0.3 记录角色分工、检查点审批和 macOS 工具链管理方式。[Issue #60](https://github.com/Phantomechoes/PostgradTeacherPlatform/issues/60)
+- #60 的本机核验覆盖 Homebrew、PostgreSQL 服务、uv 管理的 Python、项目解释器及前端工具。该次核验未运行完整 Backend / Admin Web QA，未登记新的环境 Accepted。
 
 ## 正在进行
 
@@ -136,7 +142,7 @@ Sprint 2 Closure 已进入 `main`：`5a71e74e7d0d7a4ab1c4c7231c31acf096261ef5`�
 - 当前处于调研准备阶段。调研提纲正在校准，正式调研结论尚未形成。
 - 正式调研/访谈尚未启动，启动仍需 Owner 单独明确批准。
 - 预调研材料不是已验证事实。不得把调研准备写成调研已经完成。
-- 下一业务 Sprint 未获批准。必须依据调研结果，经过 Planning 与 Owner 批准后才能启动。
+- 下一业务 Sprint 未获批准。必须依据调研结果，通过 Planning 审查并取得 Owner 明确批准后才能启动。
 - 未经批准不得进入 Sprint 3 / S2-04 / Public Teacher API，也不得开始新的业务开发。
 - [`docs/product/DECISIONS_PENDING.md`](./docs/product/DECISIONS_PENDING.md) 中的 Research Blocked 项继续保持 Research Blocked。
 
@@ -154,5 +160,5 @@ Sprint 2 Closure 已进入 `main`：`5a71e74e7d0d7a4ab1c4c7231c31acf096261ef5`�
 ## 下一里程碑
 
 1. 继续校准调研提纲；正式调研结论尚未形成
-2. 结论形成并经过 Planning 与 Owner 批准之前，不启动下一业务 Sprint
+2. 结论形成、通过 Planning 审查并取得 Owner 明确批准后，才能启动下一业务 Sprint
 3. 未经批准不得进入 Sprint 3 / S2-04 / Public Teacher API

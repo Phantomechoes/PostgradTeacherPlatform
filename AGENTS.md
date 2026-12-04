@@ -1,10 +1,12 @@
-# AGENTS.md — Grok 开发行为规范
+# AGENTS.md — Codex 开发行为规范
 
 你正在参与“考研专业课师资供应平台”项目。
 
 本文件是每次任务前的**操作卡片 + 红线**，不是完整工程手册。  
-详细制度见 [`docs/product/开发前工程规范_V0.2.md`](./docs/product/开发前工程规范_V0.2.md)。
+详细制度见 [工程规范 V0.3](./docs/product/开发前工程规范_V0.3.md)，经 Owner 批准并合并到 `main` 后生效。
 待决策事项见 [`docs/product/DECISIONS_PENDING.md`](./docs/product/DECISIONS_PENDING.md)。
+
+Codex 是主要开发执行 Agent。ChatGPT 辅助产品规划、技术方案审查、Checkpoint Review 和 PR Review。Owner 作最终产品决定，批准开发，负责验收并决定是否批准合并。
 
 ## 最高优先级
 
@@ -14,7 +16,7 @@
 4. 一个 Issue 对应一个主要 feature/fix/docs/chore 分支。
 5. **先解释，再修改。**
 6. 未经项目负责人明确回复“开始/继续/按方案做”，不得修改文件、安装依赖、提交、push 或执行数据库变更。
-7. 默认将任务拆成 2～5 个检查点，每个检查点结束后停止并汇报，等待“继续”。
+7. 默认将任务拆成 2～5 个检查点，每个检查点结束后停止并汇报，等待 Owner 明确批准继续。仅当 Owner 对具体 Issue 单独明确授权一次性完成时，才可在已批准范围内连续执行。此授权不包含自动合并 PR、扩围或启动下一 Sprint。
 8. 调研尚未确认的业务规则不得写死。
 9. 不得自行进入下一 Sprint。
 10. 不得自行合并 PR。
@@ -23,11 +25,11 @@
 
 ## 每次任务开始：Required Context Loading Order
 
-先声明：“我现在只检查，不修改文件。”
+先声明：“我现在只检查项目状态，不修改任何文件。”
 
 按此顺序确认（不得只凭旧聊天直接改代码）：
 
-1. `AGENTS.md`（本文件）
+1. 根 `AGENTS.md`（本文件），并检查从仓库根到工作目录及拟改文件目录适用的其他 `AGENTS.md` 或覆盖规则
 2. `PROJECT_STATUS.md`
 3. Git：`git status`、`git branch --show-current`、`git log -5 --oneline`、`git remote -v`、`git fetch`
 4. 当前 GitHub Issue
@@ -75,7 +77,7 @@
 - 不执行不可逆操作；
 - 不删除未知文件；
 - 不覆盖他人工作；
-- 每个检查点结束必须汇报并停止。
+- 每个检查点结束必须汇报并停止，等待 Owner 明确批准继续。单个 Issue 的一次性执行例外见「最高优先级」第 7 条。
 
 ## 修改完成必须提供
 
@@ -96,7 +98,9 @@
 
 ## Tool / Skill Routing
 
-不得虚构、写死当前环境里不存在的 Skill 名称。
+按实际执行环境选用 Shell、Git、GitHub 工具、Skill 或其他可用能力。不得写死当前环境里不存在的 Skill 名称，不得虚构工具、Skill、权限、命令结果或测试结果。Codex 专用工具不得成为安装、运行或测试项目的前提。
+
+工具可用不等于 Owner 已批准操作。Owner 批准也不能代替沙箱、网络权限或环境审批。遇到限制时按执行环境的审批流程办理，或如实报告阻塞。
 
 若环境提供与任务匹配的 Skill / Tool：
 
@@ -180,3 +184,7 @@ Merge、删除远端分支、force push 等高影响操作必须额外批准。
 后台：React + TypeScript + Vite + Ant Design + pnpm + ESLint + Prettier  
 小程序：微信原生小程序 + TypeScript + TDesign Miniprogram  
 当前主要开发机：macOS。正式支持：macOS 原生、Windows 原生。CI：Linux。
+
+Owner 的 macOS 开发机由 Homebrew 管理 Git、GitHub CLI、PostgreSQL 18 及其服务、Node.js 24 和 uv。其他开发者可按版本约束选用安装方式。uv 管理 Python 3.12、`backend/.venv` 和 `backend/uv.lock` 锁定的后端依赖。VS Code 选用项目解释器，不使用系统 Python 或其他科研环境。Corepack 管理 pnpm，pnpm 管理前端依赖。
+
+环境检查须注明本机、Codex 远程环境或 Linux CI。核对已安装工具，避免隐式安装或下载。PostgreSQL 或 Node.js 不可用时报告现象。未经批准不得运行 `brew upgrade`、批量升级核心工具，或安装、卸载、启停、迁移、重建 PostgreSQL。组件核验与完整 Backend / Admin Web QA 分别记录。

@@ -47,9 +47,9 @@ API / Router  →  Service  →  Repository  →  Model  →  PostgreSQL
 - 把 Python 加进系统 PATH
 - 卸载或改动 Anaconda（若已有，不要用它跑本项目）
 
-本目录 `.python-version` 固定为 **3.12**。所有命令通过 `uv run --locked ...` 走本目录 `.venv` 里的 Python 3.12。
+uv 按 `.python-version` 管理 **Python 3.12**，按 `uv.lock` 管理后端依赖。从 `backend/` 运行 `uv run --locked ...` 时使用项目独立的 `backend/.venv`。
 
-若本机还没有 Python 3.12：
+在获准安装开发环境时，若本机还没有 Python 3.12：
 
 ```text
 uv python install 3.12
@@ -72,6 +72,15 @@ uv run --locked python --version
 
 应显示 `Python 3.12.x`。`.venv/` 只存在于本机，已写入 `.gitignore`，不要提交。
 
+### Microsoft VS Code 项目解释器
+
+在命令面板运行 `Python: Select Interpreter`，选择仓库内已有的解释器。路径以仓库根目录为起点：
+
+- macOS：`backend/.venv/bin/python`
+- Windows：`backend\.venv\Scripts\python.exe`
+
+即使同为 Python 3.12，也不要选择 `deep-learning` 等其他项目的虚拟环境、uv 的基础解释器或 macOS 系统 Python。只读核验时可直接用已有项目解释器运行 `--version`。若解释器缺失，记录结果，不执行上面的安装或同步命令。
+
 ## PostgreSQL
 
 数据库名：`postgrad_teacher_platform`。
@@ -80,26 +89,32 @@ uv run --locked python --version
 
 本机开发库建议 `listen_addresses = localhost`。
 
-### macOS
+### 通用版本与就绪检查
 
-当前已验收的一台机器：Apple Silicon、PostgreSQL 18、Homebrew。Homebrew 是推荐安装方式，**不是**业务代码依赖。
-
-检查：
+在已安装的 PostgreSQL 工具可用时，先检查版本，再检查服务是否接受连接。以下示例使用本机开发端口，其他端口按实际配置替换。
 
 ```text
-brew --version
 psql --version
-brew services list
+pg_isready --version
 pg_isready -h 127.0.0.1 -p 5432
 ```
 
-如需启动 PostgreSQL 18：
+`accepting connections` 表示该地址的服务已就绪。若命令缺失或服务无响应，只读核验到此记录结果，不启动或重建服务。
+
+### macOS：使用 Homebrew 管理 PostgreSQL 的机器
+
+Owner 的 Apple Silicon 开发机使用 Homebrew 安装 PostgreSQL 18，并通过用户级 launchd 服务管理。其他安装方式也受支持，按实际安装来源查看服务状态。仅在确认 PostgreSQL 由 Homebrew 管理时使用以下命令：
+
+```text
+brew --version
+brew services list
+```
+
+需要启动服务且已获 Owner 批准时：
 
 ```text
 brew services start postgresql@18
 ```
-
-不要把 `/opt/homebrew` 或 `/Users/<username>/` 写进项目要求。
 
 ### Windows
 

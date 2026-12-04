@@ -7,6 +7,7 @@
 GitHub 是本项目的唯一事实源：代码、Issue、文档和状态都以本仓库为准。
 
 - 仓库地址：<https://github.com/Phantomechoes/PostgradTeacherPlatform>
+- 产品版本：V0.1 Foundation
 - 当前最近完成 Sprint：Sprint 2 — 上岸生基础师资库
 - Sprint 0：Done
 - Sprint 1：Done
@@ -78,11 +79,12 @@ S1-04 导入合同见 [`docs/import/s1-04-import-format.md`](./docs/import/s1-04
 | 文件 | 用途 |
 |---|---|
 | [`README.md`](./README.md) | 项目入口，说明现在到哪一步 |
-| [`AGENTS.md`](./AGENTS.md) | 开发 Agent 每次任务必须先读的短规范 |
+| [`AGENTS.md`](./AGENTS.md) | Codex 每次任务必读的仓库操作规范 |
 | [`PROJECT_STATUS.md`](./PROJECT_STATUS.md) | 当前 Sprint、进行中任务和阻塞项 |
 | [`CONTRIBUTING.md`](./CONTRIBUTING.md) | 如何开 Issue、开分支、提 Pull Request |
 | [`CHANGELOG.md`](./CHANGELOG.md) | 版本变化记录 |
-| [`docs/product/开发前工程规范_V0.2.md`](./docs/product/开发前工程规范_V0.2.md) | 当前工程规范（V0.2 冻结基线） |
+| [工程规范 V0.3](./docs/product/开发前工程规范_V0.3.md) | 工程规范入口，经 Owner 批准并合并到 `main` 后生效 |
+| [工程规范 V0.2](./docs/product/开发前工程规范_V0.2.md) | V0.3 生效前适用的冻结基线 |
 | [`docs/product/开发前工程规范_V0.1.md`](./docs/product/开发前工程规范_V0.1.md) | 历史工程规范（V0.1，已由 V0.2 supersede） |
 | [`docs/product/DECISIONS_PENDING.md`](./docs/product/DECISIONS_PENDING.md) | 调研尚未确认、禁止写死的事项 |
 | [`docs/api/s1-02-master-data-read-api.md`](./docs/api/s1-02-master-data-read-api.md) | S1-02 只读主数据 API 合同 |
@@ -152,9 +154,11 @@ macOS / Windows 的安装差异写在各模块 README，不在根 README 堆细�
 
 ## 协作原则（摘要）
 
+Codex 负责主要开发执行。ChatGPT 辅助产品规划，审查技术方案、检查点交付和 PR。Owner 作最终产品决策，批准开发、负责验收并决定是否批准合并。
+
 - 先解释，再修改；一个任务一个分支；`main` 始终保持稳定。
 - 原则上：没有 GitHub Issue，不开发。
 - 调研尚未确认的业务规则不得写死。被阻塞的事项统一记入 [`docs/product/DECISIONS_PENDING.md`](./docs/product/DECISIONS_PENDING.md)。
-- 开发 Agent 必须分检查点推进，未经负责人明确回复“开始 / 继续”，不得修改文件、提交或 push。
+- Codex 默认逐检查点汇报并等待 Owner 明确批准。未经批准不得修改文件、提交或 push。针对单个 Issue 的一次性执行授权按工程规范 §6.3 办理。
 
-完整规则见 [`AGENTS.md`](./AGENTS.md) 与 [`docs/product/开发前工程规范_V0.2.md`](./docs/product/开发前工程规范_V0.2.md)。
+完整规则见 [仓库操作规范](./AGENTS.md) 与 [工程规范 V0.3](./docs/product/开发前工程规范_V0.3.md)。
