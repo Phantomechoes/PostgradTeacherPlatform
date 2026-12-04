@@ -20,6 +20,8 @@ S2-02 学习文档：[`learning/s2-02-teacher-admin-api.md`](./learning/s2-02-te
 
 S2-03 学习文档：[`learning/s2-03-teacher-admin-web.md`](./learning/s2-03-teacher-admin-web.md)
 
-当前工程规范：[`product/开发前工程规范_V0.2.md`](./product/开发前工程规范_V0.2.md)
+## 工程规范
 
-历史冻结版本：[`product/开发前工程规范_V0.1.md`](./product/开发前工程规范_V0.1.md)（Superseded，保留用于历史追溯）
+- [V0.3](./product/开发前工程规范_V0.3.md) 经 Owner 批准并合并到 `main` 后成为冻结工程规范。
+- [V0.2](./product/开发前工程规范_V0.2.md) 在 V0.3 生效前继续适用，届时由 V0.3 接替。
+- [V0.1](./product/开发前工程规范_V0.1.md) 是历史冻结版本，已由 V0.2 接替。

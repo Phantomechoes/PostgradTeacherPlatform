@@ -44,16 +44,13 @@
 
 不要用 `npm install -g pnpm` 绕过 Corepack。不要求把 Node 装到某个固定路径。
 
+### 只读环境核验
+
+通过 Corepack 首次运行 `pnpm --version` 时可能下载 pnpm。只读核验不得触发安装或下载。先读取已安装的 Node、Corepack 版本，再核对本机已缓存的 pnpm 包或可执行文件。项目声明的 `pnpm@12.4.0` 是版本要求。若无法离线核实实际版本，记录“无法确认”。
+
 ## macOS
 
-Homebrew 可用于安装 Node 24，但不是强制。
-
-```text
-node --version
-pnpm --version
-```
-
-应看到 `v24.x` 与 `12.4.x`。不要把 `/Users/<username>/` 写进项目要求。
+Owner 的 macOS 开发机使用 Homebrew 管理 Node.js 24，由 Corepack 管理 pnpm。其他开发者可选择满足 `>=24 <25` 的 Node.js 安装方式，项目不要求 Homebrew 或特定安装路径。
 
 ## Windows
 
@@ -82,7 +79,7 @@ cd <repo>/admin-web
 
 仓库若 clone 在别处，把路径换成实际的 `PostgradTeacherPlatform/admin-web`。
 
-确认工具：
+在已配置好的开发环境中确认工具版本：
 
 ```text
 node --version
